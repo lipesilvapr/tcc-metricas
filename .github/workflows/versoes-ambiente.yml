@@ -1,0 +1,76 @@
+name: Versões do ambiente (sem rodar testes)
+
+# Coleta apenas versões: NÃO executa nenhum teste e NÃO gera dados de medição.
+# Tempo esperado: 3 a 6 minutos (a maior parte é baixar dependências).
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Mesma imagem usada na bateria principal"
+        type: choice
+        options: ["ubuntu-22.04", "ubuntu-24.04"]
+        default: "ubuntu-22.04"
+
+permissions:
+  contents: read
+
+env:
+  REPO_KARATE: lipesilvapr/Karate-Automation-Exercise
+  REPO_RESTASSURED: lipesilvapr/RestAssured-Automation-Exercise
+  REPO_CYPRESS: lipesilvapr/Cypress-Automation-Exercise
+
+jobs:
+  versoes:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.REPO_KARATE }}", path: targets/karate }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.REPO_RESTASSURED }}", path: targets/restassured }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.REPO_CYPRESS }}", path: targets/cypress }
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Coletar versões
+        run: |
+          mkdir -p out
+          {
+            echo "# Versões do ambiente"
+            echo "coletado_em_utc: $(date -u +%FT%TZ)"
+            echo "image_os: ${ImageOS:-?}"
+            echo "image_version: ${ImageVersion:-?}"
+            echo; echo "## Navegador"
+            google-chrome --version || true
+            chromedriver --version || true
+            echo; echo "## Ferramentas"
+            java -version 2>&1 | head -1
+            mvn -v | head -1
+            node -v; npm -v
+          } > out/ambiente_versoes.txt
+
+          mvn -B -q -f targets/karate/pom.xml dependency:tree -DoutputFile="$GITHUB_WORKSPACE/out/karate_dependency_tree.txt"
+          mvn -B -q -f targets/restassured/pom.xml dependency:tree -DoutputFile="$GITHUB_WORKSPACE/out/restassured_dependency_tree.txt"
+
+          cd targets/cypress
+          CYPRESS_INSTALL_BINARY=0 npm ci --ignore-scripts
+          npm ls --depth=0 > "$GITHUB_WORKSPACE/out/cypress_npm_ls.txt" || true
+          npm ls cypress >> "$GITHUB_WORKSPACE/out/cypress_npm_ls.txt" || true
+
+      - name: Mostrar resumo no log
+        run: |
+          cat out/ambiente_versoes.txt
+          echo "--- Karate (primeiras linhas)"; head -25 out/karate_dependency_tree.txt
+          echo "--- REST Assured (primeiras linhas)"; head -25 out/restassured_dependency_tree.txt
+          echo "--- Cypress"; cat out/cypress_npm_ls.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: versoes-ambiente
+          path: out

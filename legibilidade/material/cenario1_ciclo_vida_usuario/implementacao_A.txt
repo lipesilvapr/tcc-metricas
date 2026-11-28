@@ -1,0 +1,60 @@
+@Feature("Usuário")
+@Story("Ciclo de vida")
+class UserLifecycleApiTest extends UserTestBase {
+
+    @Test
+    @Tag("smoke")
+    @DisplayName("Consulta, atualiza e deleta um usuário (a criação ocorre no @BeforeEach)")
+    void shouldReadUpdateAndDeleteUser() {
+        // READ
+        UserDetailResponse created = fetch(user.email());
+        assertThat(created.responseCode()).isEqualTo(200);
+        assertThat(created.user().email()).isEqualTo(user.email());
+        assertThat(created.user().name()).isEqualTo(user.name());
+
+        // UPDATE
+        User updated = user.withCompany("Updated Corp");
+        assertApiMessage(users.updateAccount(updated), 200, Messages.USER_UPDATED);
+        assertThat(fetch(user.email()).user().company()).isEqualTo("Updated Corp");
+
+        // DELETE
+        assertApiMessage(users.deleteAccount(user.email(), user.password()), 200, Messages.ACCOUNT_DELETED);
+
+        // CONFIRMA REMOÇÃO
+        assertThat(fetch(user.email()).responseCode()).isEqualTo(404);
+    }
+
+// ... (trecho omitido) ...
+
+    private UserDetailResponse fetch(String email) {
+        Response response = users.getUserByEmail(email);
+        assertHttpOk(response);
+        return ApiResponses.as(response, UserDetailResponse.class);
+    }
+}
+
+// ... (trecho omitido) ...
+
+/**
+ * Cria um usuário novo antes de cada teste e o remove depois,
+ * garantindo isolamento e permitindo execução em paralelo.
+ */
+@Tag("user")
+abstract class UserTestBase extends BaseApiTest {
+
+    protected User user;
+
+    @BeforeEach
+    void createUser() {
+        user = UserFactory.random();
+        assertApiMessage(users.createAccount(user), 201, Messages.USER_CREATED);
+    }
+
+    @AfterEach
+    void deleteUser() {
+        if (user != null) {
+            // idempotente: se o teste já removeu o usuário, a API apenas responde 404 no corpo
+            users.deleteAccount(user.email(), user.password());
+        }
+    }
+}

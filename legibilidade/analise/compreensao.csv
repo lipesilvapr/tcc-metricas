@@ -1,0 +1,10 @@
+﻿juiz,ferramenta,itens,acertos,erros,nao_da_para_saber
+gpt_oss_120b,karate,114,110,0,4
+gpt_oss_120b,restassured,69,63,3,3
+gpt_oss_120b,cypress,45,42,0,3
+qwen,karate,114,114,0,0
+qwen,restassured,69,63,2,4
+qwen,cypress,45,43,0,2
+nvidia_minimax,karate,114,110,0,4
+nvidia_minimax,restassured,69,62,4,3
+nvidia_minimax,cypress,45,40,0,5

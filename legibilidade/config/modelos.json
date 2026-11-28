@@ -1,0 +1,9 @@
+{"_nota":"Preencher 'id' com o identificador EXATO do painel do provedor no dia da execucao; confirmar limites do plano gratuito e anotar em 'limites_observados'. 'familia' alimenta o controle de autopreferencia (projetos gerados por Claude Sonnet 5.5).",
+ "modelos":[
+  {"rotulo":"gemini_flash","familia":"google","base_url":"https://generativelanguage.googleapis.com/v1beta/openai","chave_env":"GEMINI_API_KEY","id":"models/gemini-3.8-flash","limites_observados":"requests/day 20 and tokens/minute 250k (consultado em 27/11/2026)","tokens_por_minuto": 250000,"enviar_semente": false},
+  {"rotulo":"gpt_oss_120b","familia":"openai-oss","base_url":"https://api.groq.com/openai/v1","chave_env":"GROQ_API_KEY","id":"openai/gpt-oss-120b","limites_observados":"requests/day 1k and tokens/day 200k (consultado em 27/11/2026)","tokens_por_minuto": 8000},
+  {"rotulo":"qwen","familia":"alibaba","base_url":"https://api.groq.com/openai/v1","chave_env":"GROQ_API_KEY","id":"qwen/qwen3.8-27b","limites_observados":"requests/day 1k and tokens/day 200k (consultado em 27/11/2026)","tokens_por_minuto": 8000},
+  {"rotulo":"mistral","familia":"mistral","base_url":"https://api.mistral.ai/v1","chave_env":"MISTRAL_API_KEY","id":"mistral-medium-2604","limites_observados":"request/min 20k (consultado em 27/11/2026)","enviar_semente": false},
+  {"rotulo":"nvidia_minimax","familia":"minimax","base_url":"https://integrate.api.nvidia.com/v1","chave_env":"NVIDIA_API_KEY","id":"minimaxai/minimax-m3.1-flash","enviar_semente":false,"max_tokens":8000,"timeout_s":300,"limites_observados":"40 req/min (consultado em 28/11/2026)"}
+ ],
+ "parametros":{"temperatura":0.0,"max_tokens":4000,"repeticoes":1,"semente":2026}}

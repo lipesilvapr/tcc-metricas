@@ -1,0 +1,18 @@
+PERFIL: {perfil}
+
+OBJETIVO DO TESTE (descricao neutra): {objetivo}
+
+Duas implementacoes do MESMO teste. Compare a LEGIBILIDADE para o seu perfil.
+
+--- Implementacao {primeira} ---
+```
+{codigo1}
+```
+
+--- Implementacao {segunda} ---
+```
+{codigo2}
+```
+
+Justifique primeiro e depois escolha. Responda neste JSON:
+{{"justificativa":"...","preferida":"{primeira}|{segunda}|empate"}}

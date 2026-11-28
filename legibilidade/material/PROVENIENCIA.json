@@ -1,0 +1,9 @@
+{
+  "shas": {
+    "karate-automation-exercise": "740a6b4f658ce5be5e10d65eb2f942d8ff822177",
+    "restassured-automation-exercise": "40eca2e9f7c6e7f9c9fb6de04cd65ed01d56b1b2",
+    "cypress-automation-exercise": "dae26426b9c149432c410026f2df7abf81eee4af"
+  },
+  "seed": 2026,
+  "criterio": "cenario isolado + ganchos de preparacao/limpeza; sem implementacao de helpers/page objects/clients"
+}

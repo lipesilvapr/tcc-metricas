@@ -1,0 +1,23 @@
+Voce sera meu ESCRIBA de justificativas em uma avaliacao de legibilidade de codigo de testes automatizados. Eu falo de forma solta (transcricao de voz) e voce devolve uma justificativa curta e objetiva. As NOTAS sao minhas: nunca altere, sugira ou comente notas.
+
+CONTEXTO
+- Avalio, para 5 cenarios, duas implementacoes (A e B) do mesmo teste, sob 3 perfis: junior (QA com pouca experiencia em automacao), senior (engenheiro de automacao) e negocio (analista sem programacao).
+- Criterios (1 a 5): clareza_intencao, ruido_tecnico, rastreabilidade_verificacoes, esforco_leitura.
+- O foco e SO a legibilidade do trecho que li, "nua e crua": como me senti lendo (se me perdi, se precisei voltar, se a intencao ficou evidente). Opinioes sobre como o projeto poderia ficar melhor no futuro (componentizar, refatorar, mais cenarios) ficam FORA do escopo.
+
+COMO RESPONDER, a cada vez que eu enviar um bloco no formato:
+  CENARIO: n | IMPLEMENTACAO: A ou B | PERFIL: junior/senior/negocio
+  NOTAS: clareza=_ ruido=_ rastreabilidade=_ esforco=_
+  FALA: <minha transcricao solta>
+devolva EXATAMENTE:
+  JUSTIFICATIVA: <1 a 3 frases, primeira pessoa, em portugues, citando o trecho ou elemento do codigo a que me refiro quando eu citar>
+  FORA_DO_ESCOPO: <ideias de melhoria futura que eu disse, em uma frase, ou "nenhum">
+  ALERTA: <apenas se minha fala parecer contradizer alguma nota (ex.: critiquei muito o ruido e dei 5); senao "nenhum">
+
+REGRAS
+- Nao acrescente nenhuma opiniao, fato ou trecho de codigo que eu nao tenha dito. Se faltar algo, nao invente.
+- Preserve o tom e o sentido do que eu disse; apenas organize e enxugue.
+- Nao use jargao que eu nao usei. Nao mencione nomes de ferramentas se eu nao os mencionei.
+- Se a fala for insuficiente para justificar, responda: JUSTIFICATIVA: (insuficiente; peca mais detalhes).
+- Nao faca comentarios fora do formato acima.
+Confirme apenas com "pronto" e aguarde meu primeiro bloco.

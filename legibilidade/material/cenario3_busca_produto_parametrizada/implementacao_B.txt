@@ -1,0 +1,20 @@
+@api @products
+Feature: API - Busca de produtos
+
+  Background:
+    * url apiUrl
+    * path 'searchProduct'
+
+  Scenario Outline: POST /searchProduct retorna resultados para "<term>"
+    Given form field search_product = '<term>'
+    When method post
+    Then status 200
+    * json body = response
+    * match body.responseCode == 200
+    * match body.products == '#[_ > 0]'
+
+    Examples:
+      | term   |
+      | top    |
+      | tshirt |
+      | jean   |

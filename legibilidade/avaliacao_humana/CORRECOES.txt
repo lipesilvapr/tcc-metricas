@@ -1,0 +1,3 @@
+2026-11-27 - preferencia_pareada_PREENCHIDO.csv, cenario 2, perfil negocio: preferida B -> A.
+Motivo: erro de digitacao do autor (a justificativa, sobre facilidade de identificacao, ja apontava para A). Corrigido antes de qualquer contato com as respostas dos modelos.
+Hash do arquivo original (antes da correcao): 3682faeeb3568a18...

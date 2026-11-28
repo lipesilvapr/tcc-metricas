@@ -1,0 +1,36 @@
+{
+ "_nota": "RASCUNHO para revisao do autor (QA). 'verdadeiro': o teste faz isso nas duas implementacoes. 'falso': item distrator (nenhuma implementacao faz). Ajuste antes de rodar o juiz e NAO altere depois de ver as notas.",
+ "1": {"verdadeiro":[
+   "Cria um usuario novo com dados gerados antes de verificar o ciclo",
+   "Consulta o usuario pelo email e confere email e nome",
+   "Atualiza o campo company para 'Updated Corp' e confere a mensagem de atualizacao",
+   "Consulta novamente e confere que a company foi alterada",
+   "Remove o usuario informando email e senha e confere a mensagem de exclusao",
+   "Consulta apos a remocao e confere responseCode 404 no corpo"],
+  "falso":["Valida o esquema JSON das respostas","Mede o tempo de resposta de cada chamada","Tenta criar um segundo usuario com o mesmo email"]},
+ "2": {"verdadeiro":[
+   "Usa um usuario valido criado previamente e removido ao final",
+   "Envia o email correto com uma senha incorreta ao endpoint de verificacao de login",
+   "Confere HTTP 200 com responseCode 404 no corpo",
+   "Confere a mensagem de usuario nao encontrado"],
+  "falso":["Espera HTTP 401 na resposta","Testa o login sem o parametro email","Valida um token de sessao retornado"]},
+ "3": {"verdadeiro":[
+   "Executa a busca para tres termos diferentes (top, tshirt, jean)",
+   "Envia o termo no parametro search_product por POST",
+   "Confere responseCode 200 no corpo",
+   "Confere que a lista de produtos retornada nao esta vazia"],
+  "falso":["Confere que o nome de cada produto contem o termo buscado","Testa a busca sem o parametro obrigatorio","Valida a ordenacao dos produtos"]},
+ "4": {"verdadeiro":[
+   "Abre a pagina de login",
+   "Tenta autenticar com dois pares de credenciais inexistentes",
+   "Confere a mensagem de email ou senha incorretos"],
+  "falso":["Cria previamente um usuario valido","Confere o redirecionamento para a pagina inicial","Verifica bloqueio da conta apos varias tentativas"]},
+ "5": {"verdadeiro":[
+   "Gera um usuario com email aleatorio",
+   "Inicia o cadastro informando nome e email",
+   "Preenche o formulario de dados da conta (senha, nascimento, endereco, pais e contato)",
+   "Submete e confere a mensagem de conta criada sem diferenciar maiusculas de minusculas",
+   "Continua e confere que aparece 'Logged in as' com o nome do usuario",
+   "Remove o usuario ao final do teste"],
+  "falso":["Valida um email de confirmacao","Tenta cadastrar com email ja existente","Adiciona um produto ao carrinho"]}
+}

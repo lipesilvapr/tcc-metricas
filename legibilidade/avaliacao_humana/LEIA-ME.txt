@@ -1,0 +1,5 @@
+1) Leia o PDF "Guia_avaliacao_humana.pdf".
+2) Para cada cenario (pasta ../material/cenarioN_*), leia implementacao_A.txt e implementacao_B.txt.
+3) Preencha notas_por_implementacao.csv (30 linhas) e preferencia_pareada.csv (15 linhas).
+4) Cole o prompt_escriba.txt em uma sessao de IA para transformar sua fala em justificativas.
+5) So depois de terminar tudo, abra as respostas dos modelos.

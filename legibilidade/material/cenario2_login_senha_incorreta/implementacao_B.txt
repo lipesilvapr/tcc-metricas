@@ -1,0 +1,40 @@
+@Tag("auth")
+@Feature("Usuário")
+@Story("Login")
+class VerifyLoginApiTest extends UserTestBase {
+
+// ... (trecho omitido) ...
+
+    @Test
+    @DisplayName("POST /verifyLogin com senha incorreta")
+    void shouldRejectWrongPassword() {
+        var response = users.verifyLogin(Map.of("email", user.email(), "password", "senha-errada"));
+
+        assertApiMessage(response, 404, Messages.USER_NOT_FOUND);
+    }
+
+// ... (trecho omitido) ...
+
+/**
+ * Cria um usuário novo antes de cada teste e o remove depois,
+ * garantindo isolamento e permitindo execução em paralelo.
+ */
+@Tag("user")
+abstract class UserTestBase extends BaseApiTest {
+
+    protected User user;
+
+    @BeforeEach
+    void createUser() {
+        user = UserFactory.random();
+        assertApiMessage(users.createAccount(user), 201, Messages.USER_CREATED);
+    }
+
+    @AfterEach
+    void deleteUser() {
+        if (user != null) {
+            // idempotente: se o teste já removeu o usuário, a API apenas responde 404 no corpo
+            users.deleteAccount(user.email(), user.password());
+        }
+    }
+}

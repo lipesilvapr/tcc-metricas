@@ -1,0 +1,33 @@
+import { feature, story } from 'allure-js-commons';
+import LoginPage from '../../pages/LoginPage';
+import SignupPage from '../../pages/SignupPage';
+import { buildUser } from '../../support/data';
+
+describe('UI - Cadastro de usuário', () => {
+  let user;
+
+  // gerado a cada tentativa (inclui retries) para evitar email repetido
+  beforeEach(() => {
+    feature('Autenticação');
+    story('Cadastro');
+    user = buildUser();
+  });
+
+  afterEach(() => {
+    if (user) {
+      cy.deleteUser(user);
+    }
+  });
+
+  it('cadastro completo com sucesso', { tags: ['@ui', '@auth', '@smoke'] }, () => {
+    LoginPage.open();
+    LoginPage.startSignup(user.name, user.email);
+
+    SignupPage.fillAccountInformation(user);
+    SignupPage.submit();
+
+    SignupPage.accountCreatedTitle().invoke('text').should('match', /account created!/i);
+
+    SignupPage.continue();
+    SignupPage.loggedInAs().should('contain.text', user.name);
+  });

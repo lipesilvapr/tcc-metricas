@@ -1,0 +1,17 @@
+PERFIL: {perfil}
+
+OBJETIVO DO TESTE (descricao neutra): {objetivo}
+
+MATERIAL (implementacao {rotulo}):
+```
+{codigo}
+```
+
+{rubrica}
+
+Alem das notas, para CADA item da lista abaixo diga se o teste acima o verifica ("sim", "nao" ou "nao_da_para_saber") com uma evidencia curta.
+ITENS:
+{itens}
+
+Responda neste JSON:
+{{"criterios":{{"clareza_intencao":{{"justificativa":"...","nota":0}},"ruido_tecnico":{{"justificativa":"...","nota":0}},"rastreabilidade_verificacoes":{{"justificativa":"...","nota":0}},"esforco_leitura":{{"justificativa":"...","nota":0}}}},"itens":[{{"id":1,"resposta":"sim|nao|nao_da_para_saber","evidencia":"..."}}]}}

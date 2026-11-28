@@ -1,0 +1,16 @@
+﻿cenario,perfil,preferida(A/B/empate),motivo
+1,junior,B,Mais fácil de ler e de entender as validações
+1,senior,B,"Leitura mais linear, sem precisar voltar no arquivo para ler mais de uma vez"
+1,negocio,B,A presença do BDD ajuda muito a entender
+2,junior,B,Menos esforço para entender a parte técnica
+2,senior,Empate,"Ambas no mesmo nível, o esforço a mais de uma sobre a outra é tão mínimo que considero empate técnico"
+2,negocio,A,"Ambas com ruidos técnicos significativos, mas a facilidade de identificação com a B é superior"
+3,junior,Empate,"Ambas no mesmo nível, uma peca mais em um aspecto que em outra e vice versa, empate técnico"
+3,senior,A,Asserções de leitura mais tranquila
+3,negocio,B,"Muita dificuldade em ambas, mas a B ajuda na clareza e validação por conta do bdd"
+4,junior,Empate,Equiparáveis
+4,senior,B,Cenario bem mais simples e tranquilo
+4,negocio,B,Menos complicado de entender o macro do teste
+5,junior,B,Textos mais limpos
+5,senior,B,Esforço baixíssimo e linearidade
+5,negocio,B,"Apesar de tão dificil quanto o cenário A, ele é mais limpo e possui menos elementos para te confundir"

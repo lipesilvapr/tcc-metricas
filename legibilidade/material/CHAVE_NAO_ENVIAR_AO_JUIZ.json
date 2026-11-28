@@ -1,0 +1,12 @@
+{
+  "1|A": "restassured",
+  "1|B": "karate",
+  "2|A": "karate",
+  "2|B": "restassured",
+  "3|A": "restassured",
+  "3|B": "karate",
+  "4|A": "cypress",
+  "4|B": "karate",
+  "5|A": "karate",
+  "5|B": "cypress"
+}

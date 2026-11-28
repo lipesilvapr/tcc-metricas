@@ -1,0 +1,9 @@
+Criterios (nota inteira de 1 a 5; JUSTIFIQUE ANTES de dar a nota, citando trechos do codigo):
+1) clareza_intencao: fica claro o que o teste verifica?
+   1 = impossivel saber; 3 = da para inferir com esforco; 5 = evidente na primeira leitura.
+2) ruido_tecnico: quanto codigo/ritual nao relacionado a intencao atrapalha a leitura?
+   1 = muito ruido (a intencao se perde); 3 = ruido moderado; 5 = quase nenhum ruido.
+3) rastreabilidade_verificacoes: e facil localizar o que e verificado (asserções) e o valor esperado?
+   1 = verificacoes escondidas/indiretas; 3 = localizaveis com esforco; 5 = explicitas e proximas do passo que as motiva.
+4) esforco_leitura: quanto esforco para ler e acompanhar do inicio ao fim?
+   1 = muito alto; 3 = medio; 5 = muito baixo.

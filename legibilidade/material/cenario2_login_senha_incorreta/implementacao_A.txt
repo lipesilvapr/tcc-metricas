@@ -1,0 +1,20 @@
+@api @user @auth
+Feature: API - Verificação de login
+
+  Background:
+    * url apiUrl
+    * path 'verifyLogin'
+    * def created = call read('classpath:helpers/create-user.feature')
+    * def user = created.user
+    * configure afterScenario = cleanup
+
+// ... (trecho omitido) ...
+
+  Scenario: Senha incorreta
+    Given form field email = user.email
+    And form field password = 'senha-errada'
+    When method post
+    Then status 200
+    * json body = response
+    * match body.responseCode == 404
+    * match body.message == 'User not found!'

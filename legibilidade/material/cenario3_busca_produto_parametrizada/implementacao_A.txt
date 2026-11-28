@@ -1,0 +1,16 @@
+@Tag("products")
+@Feature("Produtos")
+@Story("Busca")
+class SearchProductApiTest extends BaseApiTest {
+
+    @ParameterizedTest(name = "POST /searchProduct retorna resultados para \"{0}\"")
+    @ValueSource(strings = {"top", "tshirt", "jean"})
+    @Tag("smoke")
+    void shouldReturnProductsForSearchTerm(String term) {
+        Response response = products.search(term);
+
+        assertHttpOk(response);
+        ProductsResponse body = ApiResponses.as(response, ProductsResponse.class);
+        assertThat(body.responseCode()).isEqualTo(200);
+        assertThat(body.products()).isNotEmpty();
+    }

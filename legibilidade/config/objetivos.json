@@ -1,0 +1,5 @@
+{"1":"Verificar o ciclo de vida de um usuario via API: consultar, atualizar, remover e confirmar a remocao.",
+ "2":"Verificar que o login via API falha quando a senha esta incorreta para um usuario existente.",
+ "3":"Verificar que a busca de produtos via API retorna resultados para varios termos.",
+ "4":"Verificar na interface que o login com credenciais inexistentes mostra mensagem de erro.",
+ "5":"Verificar na interface o cadastro completo de um novo usuario ate ficar logado."}

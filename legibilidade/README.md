@@ -47,3 +47,5 @@ Sugestão de 3+ famílias: Google (Gemini Flash), OpenAI-OSS (gpt-oss-120b via G
 ## Claude como juiz
 Os projetos foram gerados com Claude Sonnet 5.5, então há risco de autopreferência. Se for usado, entra como juiz **adicional** (não como o que define a conclusão), sempre rodando os 3 perfis, e os resultados são reportados **com e sem** ele. Não troque o modelo entre perfis: isso mistura efeito de perfil com efeito de modelo.
 Observação: o script usa APIs; Claude pelo app gratuito seria manual (colar prompts), então registre o mesmo conjunto de dados à mão.
+
+## Legibilidade (LLM como juiz): ver legibilidade/README.md

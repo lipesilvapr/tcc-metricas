@@ -1,0 +1,14 @@
+# Versões do ambiente
+coletado_em_utc: 2026-11-28T14:32:58Z
+image_os: ubuntu22
+image_version: 20261122.372.1
+
+## Navegador
+Google Chrome 158.0.8127.36 
+ChromeDriver 158.0.8127.36 (14d6f648e8cd7ad750a4044200ce94d3321be260-refs/branch-heads/8127@{#1691})
+
+## Ferramentas
+openjdk version "17.0.21.1" 2026-11-17
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+v20.20.2
+10.8.2

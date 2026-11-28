@@ -1,0 +1,14 @@
+cypress-automation-exercise@1.0.0 /home/runner/work/tcc-metricas/tcc-metricas/targets/cypress
+├── @cypress/grep@4.1.1
+├── allure-commandline@2.46.1
+├── allure-cypress@3.13.0
+├── allure-js-commons@3.13.0
+└── cypress@13.17.0
+
+cypress-automation-exercise@1.0.0 /home/runner/work/tcc-metricas/tcc-metricas/targets/cypress
+├─┬ @cypress/grep@4.1.1
+│ └── cypress@13.17.0 deduped
+├─┬ allure-cypress@3.13.0
+│ └── cypress@13.17.0 deduped
+└── cypress@13.17.0
+

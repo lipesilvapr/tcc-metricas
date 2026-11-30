@@ -189,5 +189,21 @@ for m in MOD:
             if vs: xs.append(tam[(n, i)]); ys.append(st.mean(vs))
     P(f"- {m}: Spearman(tamanho em caracteres, nota media) = {spearman(xs, ys):.2f} (10 implementacoes)")
 P("\nTamanho em caracteres: " + "; ".join(f"c{n}{i}({ferr(n,i)})={tam[(n,i)]}" for n in CEN for i in "AB"))
+# --- kappa ponderado quadratico: humano x mediana dos 3 modelos, por criterio (30 unidades cada)
+def kappa_w(a, b, k=5):
+    n = len(a); O = [[0]*k for _ in range(k)]
+    for x, y in zip(a, b): O[x-1][y-1] += 1
+    ra = [sum(O[i]) for i in range(k)]; cb = [sum(O[i][j] for i in range(k)) for j in range(k)]
+    w = lambda i, j: ((i-j)/(k-1))**2
+    num = sum(w(i, j)*O[i][j]/n for i in range(k) for j in range(k)); den = sum(w(i, j)*ra[i]*cb[j]/n**2 for i in range(k) for j in range(k))
+    return 1 - num/den if den else float("nan")
+P("\nKappa ponderado (quadratico) do humano contra a mediana dos 3 modelos, por criterio:\n")
+P("| criterio | kappa |\n|---|---|")
+kap_l = []
+for cr in CRIT:
+    us = [u for u in unid if u[3] == cr]
+    kv = kappa_w([nota[("humano", *u)] for u in us], [int(st.median(nota[(m, *u)] for m in FINAIS)) for u in us])
+    P(f"| {cr} | {kv:.2f} |"); kap_l.append([cr, len(us), round(kv, 2)])
+csvw("kappa_humano_mediana.csv", ["criterio", "unidades", "kappa_ponderado_quadratico"], kap_l)
 (OUT/"RESUMO.md").write_text("\n".join(L), encoding="utf-8")
 print("\n".join(L))

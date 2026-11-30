@@ -1,0 +1,313 @@
+REGISTRO DAS BUSCAS BIBLIOGRÁFICAS E ANÁLISE DAS AFIRMAÇÕES PENDENTES
+TCC: "Karate DSL na automação de testes de software: uma análise comparativa
+com REST Assured e Cypress baseada na ISO/IEC 25010" (Felipe Silva Pires)
+Data das buscas: 28/11/2026
+
+==============================================================================
+0. PARA QUEM É ESTE ARQUIVO
+==============================================================================
+
+Este arquivo é para o auxiliar de redação do TCC, ou seja, o assistente que
+montou os scaffolds e as suítes de automação (Karate, REST Assured e Cypress)
+e que vem fazendo as alterações no texto. Ele tem muito mais contexto sobre o
+trabalho do que esta análise.
+
+Por isso:
+- O que segue é um DIAGNÓSTICO (o que se sustenta, o que não se sustenta e por
+  quê) acompanhado de SUGESTÕES de redação.
+- As sugestões NÃO são obrigatórias. Cabe ao auxiliar avaliar se cada uma faz
+  sentido diante do que já foi escrito, executado e medido. Algo daqui pode se
+  conectar com outra parte do trabalho, ou conflitar com ela, de um jeito que
+  esta análise não enxerga. A decisão final sobre a redação é dele.
+- Se alguma sugestão contradisser dados do trabalho (por exemplo, as condições
+  de threads, as métricas ou os números), os dados do trabalho prevalecem.
+
+==============================================================================
+1. PENDÊNCIAS DO TEXTO TRATADAS AQUI
+==============================================================================
+
+P1 - Introdução (por volta da linha 90-96 do PDF):
+     "Os estudos encontrados são estudos de caso que comparam o framework com a
+     execução manual ou com uma única outra ferramenta [...]. Não foram
+     identificadas, nas buscas preliminares, comparações entre o Karate e
+     ferramentas amplamente adotadas que sejam orientadas por um modelo de
+     qualidade de produto. [PENDENTE: Documentar a estratégia de busca (bases,
+     strings, critérios de inclusão e data) para sustentar esta afirmação.]"
+
+P2 - Seção 3.3 (LLM como juiz na engenharia de software):
+     "[PENDENTE: Documentar a estratégia de busca e confirmar que não há
+     trabalhos que apliquem LLM como juiz a ferramentas de automação de
+     testes.]"
+
+P3 - Seção 3.2 (leitura completa de García et al. 2024, Gosik e Miłosz 2025 e
+     Leotta et al. 2024): NÃO foi tratada nesta rodada e continua pendente.
+
+==============================================================================
+2. ESTRATÉGIA DE BUSCA
+==============================================================================
+
+Bases usadas: Google Acadêmico e IEEE Xplore.
+Data: 28/11/2026.
+Google Acadêmico: sem filtro de período, ordenado por relevância, opção
+"incluir citações" marcada. Para strings com muitos resultados, a triagem foi
+feita sobre a primeira página de resultados (por relevância).
+IEEE Xplore: busca simples (campo "All"). Na J1 aparece no print um filtro de
+ano de 2024 a 2026.
+
+Strings (texto exato digitado):
+
+K1  "Karate DSL" OR "Karate framework"
+
+K2  ("Karate DSL" OR "Karate framework") AND ("REST Assured" OR "RestAssured")
+
+K3  ("Karate DSL" OR "Karate framework") AND Cypress
+
+K4  ("Karate DSL" OR "Karate framework") AND ("ISO/IEC 25010" OR "ISO 25010"
+    OR "quality model" OR SQuaRE)
+
+J1  ("LLM-as-a-judge" OR "LLM as a judge" OR "LLM-as-judge" OR "LLM judge")
+    AND ("test automation" OR "test script" OR "test code" OR "test suite")
+
+J2  ("LLM-as-a-judge" OR "LLM as a judge") AND (Karate OR Cypress OR
+    "REST Assured" OR Selenium OR Playwright)
+
+J3  ("large language model" OR LLM) AND ("test readability" OR "readability
+    of test" OR "test code quality") AND (evaluat* OR assess*)
+
+Observações sobre as strings:
+- K4: o termo SQuaRE gerou falsos positivos por casar com "root mean square"
+  (por exemplo, Paz-Diaz et al., 2025). Se a string for citada no texto, vale
+  registrar isso ou retirar o termo.
+- J3: o Google Acadêmico sugeriu trocar "test readability" por "text
+  readability" ("Você quis dizer"), mas os resultados mostrados correspondem à
+  string original.
+- Uma string em português ("Karate DSL" testes) chegou a ser planejada, mas
+  NÃO foi executada.
+
+Critérios de inclusão (o que ameaçaria as afirmações):
+- P1: trabalho que compare o Karate com outra(s) ferramenta(s) amplamente
+  adotada(s) E organize a comparação por um modelo de qualidade (ISO/IEC 25010
+  ou equivalente).
+- P2: trabalho que use LLM como avaliador para COMPARAR ferramentas ou
+  frameworks de automação de testes a partir de cenários equivalentes. LLMs
+  avaliando código ou testes em geral contam como trabalho correlato, não como
+  contradição.
+
+Critérios de exclusão: tutoriais, posts, livros técnicos sem pesquisa e
+trabalhos que só citam o Karate sem compará-lo.
+
+==============================================================================
+3. RESULTADOS POR BUSCA
+==============================================================================
+
+Base             | String | Resultados | Relevantes / observação
+-----------------|--------|------------|-------------------------------------
+Google Acadêmico | K1     | ~77        | Pasca et al. 2024 e 2025; Jha et al.
+                 |        |            | (aplicações do Karate, sem comparação
+                 |        |            | por modelo de qualidade)
+Google Acadêmico | K2     | 13         | Shah 2026; Dimoski et al. 2022
+Google Acadêmico | K3     | 7          | Fialka 2024 (comparação apenas
+                 |        |            | qualitativa)
+Google Acadêmico | K4     | 9          | nenhum (falsos positivos por SQuaRE)
+Google Acadêmico | J1     | ~2.800     | Sollenberger et al. 2024 (LLM4VV);
+                 |        |            | Huang et al. 2025
+Google Acadêmico | J2     | ~501       | nenhum (Playwright aparece só como
+                 |        |            | infraestrutura)
+Google Acadêmico | J3     | ~240       | Ouédraogo et al. 2025; Zhou et al.
+                 |        |            | 2024; Biagiola et al. 2025
+IEEE Xplore      | K2     | 0          | nenhum
+IEEE Xplore      | J1     | 4          | Crupi et al. 2025; LLM4VV 2024;
+                 |        |            | Mughal e Bilal 2026; Marconi et al.
+                 |        |            | 2026
+
+==============================================================================
+4. TRABALHOS ENCONTRADOS E ANÁLISE
+==============================================================================
+
+--- 4.1 Sobre o Karate (afeta a P1) ---
+
+[A] Shah, Y. R. (2026). Comparative Analysis of API Test Automation
+    Frameworks: An Experimental Study on Performance, Reliability, and CI/CD
+    Integration. Trabalho de graduação (B.Tech), Parul University, Índia.
+    Disponível no ResearchGate. PDF lido na íntegra.
+    - Compara Postman/Newman, REST Assured, Karate DSL e JMeter em uma API local
+      feita para o estudo (Node.js/Express, 10 endpoints, 50 casos de teste,
+      5 execuções por ferramenta).
+    - Métricas: tempo de execução (média de 5 execuções), tempo de setup e
+      linhas de código. Integração com CI/CD, qualidade do relatório e curva de
+      aprendizado receberam notas de 1 a 5 de dois avaliadores.
+    - NÃO usa a ISO/IEC 25010 nem qualquer modelo de qualidade. NÃO tem camada
+      de UI nem Cypress. NÃO usa LLM como juiz. Só apresenta médias, sem
+      intervalo de confiança, teste estatístico ou controle de execuções
+      afetadas pelo ambiente. NÃO avalia a legibilidade dos testes.
+    - Não tem revisão por pares e não está indexado no IEEE. Há inconsistências
+      nas referências: a documentação do Karate aparece atribuída à "SmartBear
+      Software". Se for citado, convém tratá-lo como literatura cinzenta.
+    - Resultados relevantes para o TCC:
+      * Karate com o menor tempo (15,1 s contra 19,5 s do REST Assured),
+        atribuído ao paralelismo nativo. DIVERGE do TCC, onde não houve
+        diferença detectável de tempo.
+      * Karate com 480 linhas de código contra 980 do REST Assured (51% a
+        menos). CONVERGE com o TCC, em que a solução Karate exigiu cerca de
+        metade das linhas da combinação REST Assured + Cypress.
+
+[B] Dimoski, D.; Koteska, B.; Pejov, L.; Mishev, A. (2022). Testing RESTful
+    APIs - Use Case: RESTful API for Solving Multidimensional Time-Independent
+    Schrödinger Equation. CEUR-WS Proceedings (revisado por pares). Texto
+    completo lido.
+    - Compara 10 ferramentas de teste de API, entre elas Karate e Rest-Assured.
+    - A comparação é feita por recursos (métodos HTTP suportados, tipo de
+      ferramenta, linguagens, técnicas, importações). NÃO usa modelo de
+      qualidade nem mede tempo de execução.
+    - Conclusão útil: o "contains" nativo do Karate é uma vantagem sobre o
+      Rest-Assured, que depende de uma biblioteca externa (Hamcrest).
+
+[C] Fialka, Ye. V. (2024). Dissertação de mestrado (Ucrânia, NURE) que compara
+    frameworks de automação de testes web. Texto completo verificado.
+    - Compara 9 frameworks, entre eles Cypress e Karate-DSL, de forma apenas
+      qualitativa (revisão de documentação e tabelas de notas).
+    - Sem ISO 25010, sem métricas medidas, sem execuções repetidas. Os exemplos
+      de Karate e de Cypress rodam em sites diferentes.
+    - NÃO ameaça as afirmações.
+
+[D] Pasca, E. M. et al. (2024, Springer; 2025, IEEE Access). Usam LLM para
+    GERAR testes de segurança de API em Karate DSL. Não comparam o Karate com
+    outras ferramentas. Mostram que a literatura sobre Karate é um pouco maior
+    do que o TCC sugere hoje.
+
+[E] Descartados: Huayta Ormeño 2025, Balbuena Soller 2025, Anandaiah 2024 e
+    Jha et al. (aplicam o Karate, sem comparação por modelo de qualidade);
+    Bischoff 2023 (livro técnico); Biritwum 2024 (método de seleção de
+    ferramentas por critérios ponderados, não um experimento); Paz-Diaz et al.
+    2025 (falso positivo do termo SQuaRE); monografias em croata e russo
+    (Budoš 2024, Letokha 2026) com comparações descritivas.
+
+--- 4.2 Sobre LLM como juiz (afeta a P2) ---
+
+[F] Sollenberger, Z. et al. (2024). LLM4VV: Exploring LLM-as-a-Judge for
+    Validation and Verification Testsuites. SC24-W, IEEE.
+    Usa LLM como juiz de suítes de teste de compiladores (OpenACC/OpenMP).
+    Avalia testes, mas não compara ferramentas de automação.
+
+[G] Huang, D. et al. (2025). LLM-as-a-judge for scalable test coverage
+    evaluation. arXiv. Usa LLM como juiz para avaliar se scripts de teste
+    cobrem os requisitos. Não compara ferramentas.
+
+[H] Crupi, G. et al. (2025). On the Effectiveness of LLM-as-a-Judge for Code
+    Generation and Summarization. IEEE Transactions on Software Engineering,
+    v. 51, n. 8. Usa LLM como juiz de código e resumos gerados. É uma citação
+    forte (periódico de alto impacto) para a Seção 3.3.
+
+[I] Ouédraogo, W. C. et al. (2025). Human-Aligned Code Readability Assessment
+    with Large Language Models. arXiv (pôster no ICSE 2026). Apresenta o
+    CoReEval, benchmark com cerca de 1,4 milhão de avaliações de 10 LLMs sobre
+    656 trechos de código. É o trabalho mais próximo do critério de
+    legibilidade do TCC: avalia a legibilidade de código em geral, NÃO apenas
+    de código gerado por LLM.
+
+[J] Zhou et al. (2024), C3, uma medida de legibilidade de testes unitários
+    baseada em LLM, e Biagiola et al. (2025), que usam LLM para melhorar a
+    legibilidade de testes gerados automaticamente. Ambos são correlatos,
+    porque tratam de LLM e legibilidade de testes, mas não comparam
+    ferramentas.
+
+[K] Mughal e Bilal (2026), revisão sistemática sobre oráculos de teste
+    baseados em LLM, e Marconi et al. (2026), QA com IA agêntica. Pelo título
+    e resumo, não ameaçam as afirmações.
+
+==============================================================================
+5. DIAGNÓSTICO DAS AFIRMAÇÕES
+==============================================================================
+
+(1) Introdução: "Os estudos encontrados são estudos de caso que comparam o
+    framework com a execução manual ou com uma única outra ferramenta."
+    -> NÃO SE SUSTENTA. Shah (2026) compara o Karate com três ferramentas e
+       Dimoski et al. (2022) com nove.
+
+(2) Introdução: "Não foram identificadas [...] comparações entre o Karate e
+    ferramentas amplamente adotadas que sejam orientadas por um modelo de
+    qualidade de produto."
+    -> SE SUSTENTA. Nenhum trabalho encontrado usa a ISO/IEC 25010 ou outro
+       modelo de qualidade. Falta apenas documentar a estratégia de busca
+       (seções 2 e 3 deste arquivo).
+
+(3) Seção 3.4 (lacuna): comparação do Karate com REST Assured E Cypress,
+    orientada pela ISO 25010, com controle explícito das execuções afetadas
+    pelo ambiente e LLM como juiz.
+    -> SE SUSTENTA. Nada encontrado cobre as duas camadas com essas três
+       ferramentas, muito menos com esse desenho.
+
+(4) Seção 3.3: "não há trabalhos que apliquem LLM como juiz a ferramentas de
+    automação de testes" (pendência atual).
+    -> AMPLA DEMAIS, NÃO SE SUSTENTA NESSA FORMA. Já existem LLMs como juízes
+       de testes e de legibilidade de código ([F], [G], [I], [J]).
+       A versão restringida SE SUSTENTA: não foram encontrados trabalhos que
+       usem LLM como juiz para COMPARAR ferramentas de automação de testes a
+       partir de cenários equivalentes, nem com perfis de leitor simulados.
+
+(5) Seção 3.3, frase "Ambos os trabalhos tratam da avaliação de artefatos
+    gerados por LLM."
+    -> Continua correta para He et al. e Wang et al., mas se Ouédraogo et al.
+       [I] for incluído, a seção não pode dar a entender que LLM-juiz só foi
+       aplicado a artefatos gerados por LLM.
+
+(6) Detalhe de formatação (Introdução, por volta da linha 92):
+    "(Gidvarowart et al., Dayanti and Tony, 2023, 2024)" está embaralhado. O
+    esperado seria "(Gidvarowart et al., 2023; Dayanti and Tony, 2024)".
+
+==============================================================================
+6. SUGESTÕES DE REDAÇÃO (OPCIONAIS - O AUXILIAR DECIDE)
+==============================================================================
+
+Reforçando: são pontos de partida. O auxiliar deve avaliar se fazem sentido
+diante do restante do texto, dos dados e das decisões já tomadas, e pode
+ajustar, reescrever ou descartar.
+
+S1 (para o diagnóstico 1), na Introdução:
+   "Há estudos de caso que comparam o Karate com a execução manual ou com outra
+   ferramenta (Gidvarowart et al., 2023; Dayanti and Tony, 2024) e comparações
+   com várias ferramentas de API, por recursos (Dimoski et al., 2022) ou por
+   métricas de desempenho e tamanho de código (Shah, 2026), estas sem um modelo
+   de qualidade de referência e sem a camada de UI."
+
+S2 (para o diagnóstico 2), parágrafo de estratégia de busca, no lugar do
+   [PENDENTE]. Pode ficar na Introdução, nos Trabalhos Correlatos ou na
+   Metodologia, onde o auxiliar achar melhor:
+   "As buscas foram realizadas em 28/11/2026 no Google Acadêmico e no IEEE
+   Xplore, com strings que combinaram os termos 'Karate DSL'/'Karate framework'
+   com 'REST Assured', 'Cypress' e 'ISO/IEC 25010'/'quality model', e os termos
+   'LLM-as-a-judge' e variantes com 'test automation', 'test script', 'test
+   code' e 'test suite', além do nome das ferramentas. Foram considerados
+   trabalhos que comparassem o Karate com outras ferramentas segundo um modelo
+   de qualidade e trabalhos que usassem LLM como juiz para comparar ferramentas
+   de automação de testes. [Inserir números de resultados/incluídos se o
+   auxiliar achar adequado; ver seção 3.]"
+
+S3 (para o diagnóstico 4), na Seção 3.3:
+   "Há trabalhos que usam LLM como juiz para avaliar código e testes, como
+   suítes de validação de compiladores (Sollenberger et al., 2024), código e
+   resumos gerados (Crupi et al., 2025) e a legibilidade de código
+   (Ouédraogo et al., 2025), mas não foram encontrados trabalhos que o usem
+   para comparar a legibilidade de cenários equivalentes escritos em
+   diferentes ferramentas de automação de testes."
+
+S4 (opcional), na Discussão dos resultados:
+   Comparar com Shah (2026). Há convergência no tamanho do código (o Karate
+   exigiu cerca de metade das linhas do REST Assured) e divergência no tempo de
+   execução: Shah relata o Karate como o mais rápido, com médias de 5
+   execuções em API local, sem estatística inferencial, e atribui isso ao
+   paralelismo nativo. No TCC não houve diferença detectável. O auxiliar sabe
+   melhor como isso se encaixa nas condições A, B e C (cache e threads).
+   Ressalva: é um trabalho de graduação sem revisão por pares.
+
+==============================================================================
+7. O QUE AINDA FICA PENDENTE
+==============================================================================
+
+- P3: ler na íntegra García et al. (2024), Gosik e Miłosz (2025) e Leotta et
+  al. (2024) e detalhar metodologia, métricas e resultados de cada um.
+- Opcional: repetir K2 e J1 na ACM Digital Library e/ou no Scopus (via Portal
+  de Periódicos CAPES) para ter mais de duas bases.
+- Se os trabalhos novos forem citados, adicionar as referências completas
+  (Shah 2026, Dimoski et al. 2022, Crupi et al. 2025, Sollenberger et al. 2024,
+  Ouédraogo et al. 2025 e os demais que o auxiliar decidir usar).

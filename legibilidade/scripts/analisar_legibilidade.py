@@ -205,5 +205,8 @@ for cr in CRIT:
     kv = kappa_w([nota[("humano", *u)] for u in us], [int(st.median(nota[(m, *u)] for m in FINAIS)) for u in us])
     P(f"| {cr} | {kv:.2f} |"); kap_l.append([cr, len(us), round(kv, 2)])
 csvw("kappa_humano_mediana.csv", ["criterio", "unidades", "kappa_ponderado_quadratico"], kap_l)
+_u120 = [(n, pf, i, cr) for n in CEN for pf in PERFIS for i in "AB" for cr in CRIT]
+_u30 = [(n, pf, i) for n in CEN for pf in PERFIS for i in "AB"]
+P(f"\nSpearman do humano contra a media dos 3 modelos: {spearman([nota[('humano', *u)] for u in _u120], [st.mean(nota[(m, *u)] for m in FINAIS) for u in _u120]):.2f} (120 notas); {spearman([st.mean(nota[('humano', *u, cr)] for cr in CRIT) for u in _u30], [st.mean(nota[(m, *u, cr)] for m in FINAIS for cr in CRIT) for u in _u30]):.2f} (30 unidades)")
 (OUT/"RESUMO.md").write_text("\n".join(L), encoding="utf-8")
 print("\n".join(L))

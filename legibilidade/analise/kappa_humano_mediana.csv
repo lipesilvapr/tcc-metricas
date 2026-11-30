@@ -1,0 +1,5 @@
+﻿criterio,unidades,kappa_ponderado_quadratico
+clareza_intencao,30,-0.08
+ruido_tecnico,30,0.02
+rastreabilidade_verificacoes,30,0.0
+esforco_leitura,30,-0.04

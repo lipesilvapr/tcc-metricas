@@ -97,3 +97,14 @@ Erros por item (itens que mais de um juiz errou):
 - humano: Spearman(tamanho em caracteres, nota media) = -0.15 (10 implementacoes)
 
 Tamanho em caracteres: c1A(restassured)=1913; c1B(karate)=1561; c2A(karate)=545; c2B(restassured)=1069; c3A(restassured)=598; c3B(karate)=456; c4A(cypress)=872; c4B(karate)=696; c5A(karate)=1750; c5B(cypress)=923
+
+Kappa ponderado (quadratico) do humano contra a mediana dos 3 modelos, por criterio:
+
+| criterio | kappa |
+|---|---|
+| clareza_intencao | -0.08 |
+| ruido_tecnico | 0.02 |
+| rastreabilidade_verificacoes | 0.00 |
+| esforco_leitura | -0.04 |
+
+Spearman do humano contra a media dos 3 modelos: 0.21 (120 notas); -0.07 (30 unidades)

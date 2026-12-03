@@ -25,6 +25,8 @@ from collections import Counter, defaultdict
 
 TOOLS = ["karate-api", "restassured", "karate-ui", "cypress"]
 CONFIGS = ["A_quente_1", "B_frio_1", "C_quente_4"]
+TOOL_LABEL = {"karate-api": "Karate (API)", "restassured": "REST Assured", "karate-ui": "Karate (UI)", "cypress": "Cypress"}
+CONFIG_LABEL = {"A_quente_1": "A: cache,\n1 thread", "B_frio_1": "B: sem cache,\n1 thread", "C_quente_4": "C: cache,\n4 threads"}
 SEED = 2026
 BOOT = 20000
 
@@ -308,16 +310,17 @@ def main():
                     if v:
                         pos.append(x)
                         data.append(v)
-                        labels.append(f"{t}\n{c.split('_')[0]}·{c.split('_')[1]}·{c.split('_')[2]}t")
+                        labels.append(f"{TOOL_LABEL.get(t, t)}\n{CONFIG_LABEL.get(c, c)}")
                         x += 1
                 x += 0.6
             ax.boxplot(data, positions=pos, widths=0.5, showfliers=False)
             for p, v in zip(pos, data):
                 ax.scatter([p + jit.uniform(-0.12, 0.12) for _ in v], v, s=14, alpha=0.7, zorder=3)
             ax.set_xticks(pos)
-            ax.set_xticklabels(labels, fontsize=7)
-            ax.set_ylabel(ylabel)
-            ax.set_title(title, fontsize=10)
+            ax.set_xticklabels(labels, fontsize=9)
+            ax.set_ylabel(ylabel, fontsize=10)
+            ax.tick_params(axis="y", labelsize=9)
+            ax.set_title(title, fontsize=11)
             ax.grid(axis="y", alpha=0.3)
             fig.tight_layout()
             fig.savefig(f"{out}/figuras/{fname}", dpi=150)
